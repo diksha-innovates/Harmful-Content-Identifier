@@ -1,11 +1,18 @@
 __pycache__/
 *.pyc
+.ipynb_checkpoints/
+
+# Virtual environments
+.venv/
+.venv_audit/
+venv/
+env/
+
+# Training artifacts
 checkpoints/
 logs/
 metrics/
 *.pt
-.ipynb_checkpoints/
+
+# Local sample images (never committed - see images/README.md)
 images/samples/
-.ipynb_checkpoints/
-__pycache__/
-*.pyc

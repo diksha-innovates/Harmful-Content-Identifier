@@ -3,7 +3,7 @@
 Keeping this in one place means every module (data loading, training, evaluation)
 agrees on the same class indices without re-deriving them.
 """
-from dataclasses import dataclass, field
+from dataclasses import dataclass
 from typing import List
 
 

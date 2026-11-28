@@ -36,7 +36,16 @@ def _stamp_label(dataset: DatasetDict, spec: DatasetSpec, num_classes: int) -> D
 
 def load_and_split(spec: DatasetSpec, val_split: float, seed: int) -> DatasetDict:
     """Load one dataset from the Hub and produce a train/validation split."""
-    dataset = load_dataset(spec.hf_id)
+    try:
+        dataset = load_dataset(spec.hf_id)
+    except Exception as exc:
+        raise RuntimeError(
+            f"Failed to load Hugging Face dataset '{spec.hf_id}'. This dataset is an external, "
+            "third-party resource that this project does not control - it may have been removed, "
+            "renamed, or made private/gated since this config was written. Check "
+            f"https://huggingface.co/datasets/{spec.hf_id} and update config.DATASET_SPECS with a "
+            "working replacement if needed."
+        ) from exc
     train_split = dataset["train"]
 
     if spec.image_column != "image":
